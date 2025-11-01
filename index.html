@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chimera v3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'sans': ['"Inter"', 'sans-serif'],
+              'mono': ['"Courier New"', 'Courier', 'monospace'],
+            },
+            colors: {
+              'glass-dark': '#020015',
+              'glass-bg': 'rgba(2, 0, 21, 0.9)',
+              'glass-border': 'rgba(255, 255, 255, 0.15)',
+              'glass-frost': 'rgba(255, 255, 255, 0.05)',
+              'glass-frost-light': 'rgba(255, 255, 255, 0.1)',
+              'accent-cyan': '#00F0FF',
+              'accent-green': '#00FF7F',
+              'accent-red': '#FF4D4D',
+              'accent-purple': '#B869FF',
+              'accent-yellow': '#FFD700',
+            },
+            keyframes: {
+              'float': {
+                '0%, 100%': { transform: 'translateY(-2px)' },
+                '50%': { transform: 'translateY(2px)' },
+              },
+              'shimmer': {
+                  '0%': { backgroundPosition: '-200% 0' },
+                  '100%': { backgroundPosition: '200% 0' },
+              },
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px) scale(0.98)' },
+                '100%': { opacity: 1, transform: 'translateY(0) scale(1)' },
+              },
+              'node-pulse': {
+                '0%, 100%': { r: '4', opacity: 0.8 },
+                '50%': { r: '6', opacity: 1 },
+              },
+              'central-node-pulse': {
+                '0%, 100%': { r: '6', opacity: 0.8 },
+                '50%': { r: '8', opacity: 1 },
+              },
+              'flash-success': {
+                '0%, 100%': { stroke: '#00F0FF', 'stroke-width': 1.5 },
+                '50%': { stroke: '#00FF7F', 'stroke-width': 4 },
+              },
+              'flash-analysis': {
+                '0%, 100%': { stroke: '#FFFFFF', 'stroke-width': 1.5 },
+                '50%': { stroke: '#B869FF', 'stroke-width': 4 },
+              },
+              'flash-click': {
+                '0%, 100%': { stroke: 'none' },
+                '50%': { stroke: '#FF4D4D', 'stroke-width': 3 },
+              },
+              'flash-highlight': {
+                '0%, 100%': { stroke: 'none' },
+                '50%': { stroke: '#00F0FF', 'stroke-width': 3 },
+              },
+              'connection-flow': {
+                'from': { 'stroke-dashoffset': 10 },
+                'to': { 'stroke-dashoffset': 0 },
+              },
+              'map-ping': {
+                '0%': { transform: 'scale(0.5)', opacity: '1' },
+                '100%': { transform: 'scale(2.5)', opacity: '0' },
+              },
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'shimmer': 'shimmer 3s linear infinite',
+              fadeIn: 'fadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+              'node-pulse': 'node-pulse 2s ease-in-out infinite',
+              'central-node-pulse': 'central-node-pulse 1.5s ease-in-out infinite',
+              'flash-success': 'flash-success 0.5s ease-out',
+              'flash-analysis': 'flash-analysis 0.5s ease-out',
+              'flash-click': 'flash-click 0.5s ease-out',
+              'flash-highlight': 'flash-highlight 0.7s ease-out',
+              'connection-flow': 'connection-flow 1.5s linear infinite',
+              'map-ping': 'map-ping 1.5s ease-out infinite',
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai"
+  }
+}
+</script>
+</head>
+  <body class="bg-glass-dark text-white font-sans">
+    <div class="fixed inset-0 -z-10 w-full h-full bg-glass-dark" 
+         style="background-image: radial-gradient(circle at top left, rgba(0, 240, 255, 0.1), transparent 30%), radial-gradient(circle at bottom right, rgba(184, 105, 255, 0.1), transparent 30%);">
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
